@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hello_app/config/menu/menu_items.dart';
+import 'package:hello_app/widgets/side_menu.dart';
 
 class HomeScreen extends StatelessWidget{
   static const String name="home-screen"; 
@@ -8,11 +9,15 @@ class HomeScreen extends StatelessWidget{
 
   @override
   Widget build(BuildContext context) {
+
+    final scaffoldKey = GlobalKey<ScaffoldState>();
+
     return Scaffold(
       appBar: AppBar(
         title: Text('Flutter + Material 3'),
       ),
       body: _HomeView(),
+      drawer: SideMenu(scaffoldKey: scaffoldKey)
     );
   }
 }
